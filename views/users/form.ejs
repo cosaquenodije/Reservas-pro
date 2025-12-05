@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<h2><%= user && user._id ? 'Editar usuario' : 'Crear usuario' %></h2>
+<form action="<%= user && user._id ? ('/users/' + user._id + '?_method=PUT') : '/users' %>" method="POST">
+  <div class="mb-3">
+    <label>Nombre</label>
+    <input class="form-control" name="name" value="<%= user.name || '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Email</label>
+    <input class="form-control" name="email" value="<%= user.email || '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Teléfono</label>
+    <input class="form-control" name="phone" value="<%= user.phone || '' %>">
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="/users">Cancelar</a>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between mb-3">
+  <h2>Usuarios</h2>
+  <a class="btn btn-success" href="/users/create">Nuevo usuario</a>
+</div>
+
+<table class="table table-striped">
+  <thead><tr><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Acciones</th></tr></thead>
+  <tbody>
+  <% users.forEach(u => { %>
+    <tr>
+      <td><%= u.name %></td>
+      <td><%= u.email %></td>
+      <td><%= u.phone || '-' %></td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="/users/<%= u._id %>/edit">Editar</a>
+        <form style="display:inline" method="POST" action="/users/<%= u._id %>?_method=DELETE">
+          <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>
